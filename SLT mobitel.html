@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLT Mobitel – Application for Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #003087;
+    --red: #E4002B;
+    --gold: #F0A500;
+    --light: #f5f7fa;
+    --border: #b0bac9;
+    --box-bg: #fff;
+    --box-border: #6b7a99;
+    --label: #1a2340;
+    --section-bg: #eef1f8;
+    --print-only: none;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #dde2ec;
+    color: var(--label);
+    min-height: 100vh;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--blue);
+    color: #fff;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .topbar .brand { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.03em; }
+  .topbar .brand span { color: var(--gold); }
+  .topbar .actions { display: flex; gap: 12px; }
+  .btn {
+    padding: 9px 22px;
+    border: none;
+    border-radius: 4px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-clear { background: transparent; border: 1.5px solid rgba(255,255,255,0.5); color: #fff; }
+  .btn-clear:hover { background: rgba(255,255,255,0.12); }
+  .btn-print { background: var(--gold); color: #1a1a1a; font-weight: 600; }
+  .btn-print:hover { background: #d99400; }
+
+  /* ===== FORM WRAPPER ===== */
+  .page-wrap {
+    max-width: 900px;
+    margin: 32px auto 60px;
+    padding: 0 16px;
+  }
+
+  .form-card {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 30px rgba(0,48,135,0.13);
+    overflow: hidden;
+  }
+
+  /* ===== FORM HEADER ===== */
+  .form-header {
+    background: var(--blue);
+    padding: 22px 32px 18px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .form-header .logo-box {
+    background: #fff;
+    border-radius: 4px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .slt-logo-text { font-size: 1.3rem; font-weight: 700; color: var(--blue); }
+  .mobitel-text { font-size: 0.65rem; font-weight: 600; color: var(--red); letter-spacing: 0.1em; }
+  .header-titles { flex: 1; color: #fff; }
+  .header-titles .sinhala { font-family: 'Noto Sans Sinhala', sans-serif; font-size: 0.8rem; opacity: 0.85; line-height: 1.6; }
+  .header-titles .english { font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; margin-top: 4px; }
+  .header-titles .sub { font-size: 0.75rem; opacity: 0.75; margin-top: 2px; }
+  .mandatory-note {
+    background: #fff4e0;
+    border-left: 4px solid var(--gold);
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    color: #7a5000;
+    margin: 0 32px;
+    margin-top: 0;
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* ===== SECTIONS ===== */
+  .form-body { padding: 24px 32px 32px; }
+
+  .section {
+    margin-bottom: 20px;
+    border: 1px solid #d0d8ea;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .section-label {
+    background: var(--section-bg);
+    border-bottom: 1px solid #d0d8ea;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label .num {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .req { color: var(--red); font-size: 0.8rem; }
+  .section-body { padding: 14px 16px; }
+
+  /* ===== FIELD GROUPS ===== */
+  .row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .row:last-child { margin-bottom: 0; }
+  .field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 160px; }
+  .field.full { flex: 100%; min-width: 100%; }
+  .field.w2 { flex: 2; }
+  .field.w3 { flex: 3; }
+  .field-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #444e6e;
+    line-height: 1.3;
+  }
+  .field-label .sinhala-label {
+    display: block;
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.68rem;
+    color: #888;
+  }
+
+  /* ===== STANDARD INPUT ===== */
+  .std-input {
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    padding: 7px 10px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.87rem;
+    color: var(--label);
+    background: var(--box-bg);
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+  .std-input:focus { outline: none; border-color: var(--blue); }
+
+  select.std-input { cursor: pointer; }
+
+  /* ===== CHARACTER BOX INPUT ===== */
+  .char-box-wrap { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+  .char-box {
+    width: 28px; height: 30px;
+    border: 1.5px solid var(--box-border);
+    border-right-width: 0;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--blue);
+    background: var(--box-bg);
+    text-transform: uppercase;
+    padding: 0;
+    caret-color: var(--red);
+    transition: background 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+  .char-box:last-child { border-right-width: 1.5px; border-radius: 0 3px 3px 0; }
+  .char-box:first-child { border-radius: 3px 0 0 3px; }
+  .char-box:only-child { border-radius: 3px; border-right-width: 1.5px; }
+  .char-box:focus { outline: none; background: #eef3ff; border-color: var(--blue); z-index: 1; position: relative; }
+  .char-box.filled { background: #f0f4ff; }
+
+  /* Wider boxes for certain fields */
+  .char-box.wide { width: 34px; height: 30px; }
+
+  /* Date boxes */
+  .date-group { display: flex; align-items: center; gap: 4px; }
+  .date-sep { font-weight: 700; color: #555; font-size: 1rem; padding: 0 1px; }
+
+  /* ===== RADIO / CHECKBOX ===== */
+  .radio-group, .check-group { display: flex; gap: 16px; flex-wrap: wrap; }
+  .radio-opt, .check-opt {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.82rem; cursor: pointer;
+  }
+  .radio-opt input, .check-opt input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; }
+
+  /* ===== DECLARATION ===== */
+  .declaration-box {
+    background: #f8f9fc;
+    border: 1px solid #d0d8ea;
+    border-radius: 4px;
+    padding: 14px;
+    font-size: 0.75rem;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .declaration-box .sinhala { font-family: 'Noto Sans Sinhala', sans-serif; font-size: 0.72rem; }
+
+  /* ===== SIGNATURE AREA ===== */
+  .sig-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+  .sig-field { flex: 1; min-width: 180px; }
+  .sig-field label { font-size: 0.72rem; font-weight: 500; color: #444e6e; display: block; margin-bottom: 4px; }
+  .sig-line { border-bottom: 1.5px solid var(--box-border); height: 34px; width: 100%; }
+
+  /* ===== PROOF SECTION ===== */
+  .proof-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .proof-table th { background: var(--section-bg); padding: 7px 10px; text-align: left; border: 1px solid #d0d8ea; font-size: 0.73rem; }
+  .proof-table td { padding: 7px 10px; border: 1px solid #d0d8ea; }
+  .proof-table td .radio-group { gap: 10px; }
+
+  /* ===== OFFICE USE ===== */
+  .office-band {
+    background: #1a2340;
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-top: 20px;
+    border-radius: 4px 4px 0 0;
+  }
+  .office-body { border: 1px solid #d0d8ea; border-top: none; padding: 14px 16px; border-radius: 0 0 4px 4px; }
+
+  /* ===== FOOTER ===== */
+  .form-footer {
+    background: var(--blue);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.7rem;
+    text-align: center;
+    padding: 12px 20px;
+    line-height: 1.6;
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { background: #fff; }
+    .topbar { display: none !important; }
+    .page-wrap { max-width: 100%; margin: 0; padding: 0; }
+    .form-card { box-shadow: none; border-radius: 0; }
+    .form-body { padding: 16px 20px; }
+    .form-header { padding: 14px 20px; }
+    .mandatory-note { margin: 0 20px; }
+    .section { break-inside: avoid; }
+    .char-box { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .char-box.filled { background: #eef2ff !important; }
+    .btn { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .topbar { padding: 10px 14px; }
+    .form-body { padding: 16px; }
+    .form-header { flex-direction: column; align-items: flex-start; padding: 16px; }
+    .mandatory-note { margin: 0 16px; }
+    .char-box { width: 22px; height: 26px; font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="brand">SLT <span>Mobitel</span> — Registration Form</div>
+  <div class="actions">
+    <button class="btn btn-clear" onclick="clearForm()">Clear All</button>
+    <button class="btn btn-print" onclick="window.print()">🖨 Print </button>
+        <button class="btn btn-print" onclick="window.print()"> Save PDF</button>
+
+  </div>
+</div>
+
+<div class="page-wrap">
+<div class="form-card">
+
+  <!-- HEADER -->
+  <div class="form-header">
+    <div class="logo-box">
+      <div>
+        <div class="slt-logo-text">SLT</div>
+        <div class="mobitel-text">MOBITEL</div>
+      </div>
+    </div>
+    <div class="header-titles">
+      <div class="sinhala">සේවා ලබාගැනීම සඳහා ලියාපදිංචි වීමේ / නැවත ලියාපදිංචි වීමේ අයදුම් පත්‍රය<br>
+      சேவைகளை பதிவு/மீள்பதிவு செய்வதற்கான விண்ணப்பப்படிவம்</div>
+      <div class="english">APPLICATION FOR REGISTRATION / RE-REGISTRATION FOR SERVICES</div>
+      <div class="sub">Mandatory Questions — Please complete all starred (*) fields</div>
+    </div>
+  </div>
+  <div class="mandatory-note">★ Fields marked with an asterisk are mandatory. Use BLOCK CAPITALS. One character per box.</div>
+
+  <div class="form-body">
+
+    <!-- SECTION 1 & 2: NIC / Nationality -->
+    <div class="section">
+      <div class="section-label"><span class="num">1</span> NIC No. / Passport / Business Registration Certificate No. <span class="req">★</span></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field w3">
+            <div class="field-label">
+              NIC / Passport / Business Reg. No.
+              <span class="sinhala-label">ජා.හැ.අ. / ගමන් බලපත්‍ර අංකය / ව්‍යාපාරය ලියාපදිංචි සහතිකයේ අංකය</span>
+            </div>
+            <div class="char-box-wrap" id="nic-boxes"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">
+              Nationality <span class="req">★</span>
+              <span class="sinhala-label">ජාතිය</span>
+            </div>
+            <div>
+            <input type="text" class="std-input" placeholder="Nationality" >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 & 4: Title / Name / DOB -->
+    <div class="section">
+      <div class="section-label"><span class="num">3</span> Title &amp; Name <span class="req">★</span> &nbsp;&nbsp; <span class="num" style="background:#6b7a99">4</span> Date of Birth <span class="req">★</span></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field" style="max-width:120px">
+            <div class="field-label">Title<br><span class="sinhala-label">තනතුර</span></div>
+            <select class="std-input" id="title">
+              <option value="">—</option>
+              <option>Mr.</option><option>Mrs.</option><option>Ms.</option><option>Rev.</option>
+            </select>
+          </div>
+          <div class="field w3">
+            <div class="field-label">Full Name (as per NIC / Passport) <span class="req">★</span><br><span class="sinhala-label">නාමය සම්පූර්ණ</span></div>
+            <div class="char-box-wrap" id="fullname-boxes"></div>
+          </div>
+          <div class="field" style="max-width:200px">
+            <div class="field-label">Date of Birth <span class="req">★</span><br><span class="sinhala-label">උපත් දිනය(DD/MM/YYYY)   </span></div>
+            <div class="date-group">
+              <div class="char-box-wrap" id="dob-d" ></div>
+              <span class="date-sep">/</span>
+              <div class="char-box-wrap" id="dob-m" ></div>
+              <span class="date-sep">/</span>
+              <div class="char-box-wrap" id="dob-y"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: Full Name / Email -->
+    <div class="section">
+      <div class="section-label"><span class="num">5</span> Full Name as in NIC or Passport / Company Name <span class="req">★</span></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field full">
+            <div class="field-label">Full Name / Company Name<br><span class="sinhala-label">ජා.හැ.අ./ගමන් බලපත්‍රයේ / ආරම්භ ලිපිගොනු</span></div>
+            <div class="char-box-wrap" id="companyname-boxes"></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <div class="field-label">E-mail<br><span class="sinhala-label">විද්‍යුත් ලිපිනය</span></div>
+            <input type="email" class="std-input" id="email" placeholder="example@email.com">
+          </div>
+          <div class="field" style="max-width:280px">
+            <div class="field-label">Consent for E-billing activation<br><span class="sinhala-label">ඊ-බිලිං සේවාව සඳහා කැමැත්ත</span></div>
+            <div class="radio-group" style="margin-top:6px">
+              <label class="radio-opt"><input type="radio" name="ebilling" value="yes"> Yes / ඔව්</label>
+              <label class="radio-opt"><input type="radio" name="ebilling" value="no"> No / නැත</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: Permanent Address -->
+    <div class="section">
+      <div class="section-label"><span class="num">6</span> Permanent Residential Address (as per ID) <span class="req">★</span></div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field full">
+            <div class="field-label">Street / Road<br><span class="sinhala-label">වීදිය / මාර්ගය</span></div>
+            <input 
+              type="text" 
+              id="addr-street-boxes" 
+              placeholder="Enter street address" 
+              class="std-input"
+            />         
+          </div>
+        </div>
+        <div class="row">
+          <div class="field w3">
+            <div class="field-label">City / Town<br><span class="sinhala-label">නගරය</span></div>
+            <input 
+              type="text" 
+              id="addr-city-boxes" 
+              placeholder="Enter city or town" 
+              class="std-input"/>
+         </div>
+          <div class="field">
+            <div class="field-label">Postal Code<br><span class="sinhala-label">තැපැල් කේතය</span></div>
+            <input 
+                  type="text" 
+                  id="addr-postal-boxes" 
+                  placeholder="Enter postal code" 
+                  class="std-input"
+                />
+          </div>
+          <div class="field">
+            <div class="field-label">District<br><span class="sinhala-label">දිස්ත්‍රික්කය</span></div>
+            <input 
+                type="text" 
+                id="addr-district-boxes" 
+                placeholder="Enter district" 
+                class="std-input"
+              />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 7: Billing Address -->
+    <div class="section">
+      <div class="section-label"><span class="num">7</span> Billing / Notification Address (if different from permanent address)</div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field full">
+            <div class="field-label">Street / Road<br><span class="sinhala-label">වීදිය / මාර්ගය</span></div>
+            <div class="char-box-wrap" id="bill-street-boxes"></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field w3">
+            <div class="field-label">City / Town</div>
+            <div class="char-box-wrap" id="bill-city-boxes"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">Postal Code</div>
+            <div class="char-box-wrap" id="bill-postal-boxes"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">District</div>
+            <div class="char-box-wrap" id="bill-district-boxes"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 8: Contact -->
+    <div class="section">
+      <div class="section-label"><span class="num">8</span> Contact Details</div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field">
+            <div class="field-label">Telephone No.<br><span class="sinhala-label">දුරකථන අංකය</span></div>
+            <div class="char-box-wrap" id="tel-boxes"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">Mobile No.</div>
+            <div class="char-box-wrap" id="mobile-boxes"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 9: User Details -->
+    <div class="section">
+      <div class="section-label"><span class="num">9</span> User Details (if not the owner or less than 18 years)</div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field w3">
+            <div class="field-label">User's Full Name<br><span class="sinhala-label">භාවිතාකරන්නාගේ සම්පූර්ණ නම</span></div>
+            <div class="char-box-wrap" id="username-boxes"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">N.I.C. No.<br><span class="sinhala-label">ජා.හැ.අ. ඉල.</span></div>
+            <div class="char-box-wrap" id="usernic-boxes"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 10: Connection Details -->
+    <div class="section">
+      <div class="section-label"><span class="num">10</span> Connection Details</div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field w2">
+            <div class="field-label">Mobitel No.<br><span class="sinhala-label">මොබිටෙල් ඉල අංකය</span></div>
+            <div class="char-box-wrap" id="mobno-boxes"></div>
+          </div>
+          <div class="field w2">
+            <div class="field-label">SIM No.<br><span class="sinhala-label">සිම් ඉල අංකය</span></div>
+            <div class="char-box-wrap" id="simno-boxes"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">Package Code<br><span class="sinhala-label">පැකේජ් කේතය</span></div>
+            <div class="char-box-wrap" id="package-boxes"></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <div class="field-label">Account No.<br><span class="sinhala-label">ගිණුම් අංකය</span></div>
+            <div class="char-box-wrap" id="account-boxes"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 11: mCash -->
+    <div class="section">
+      <div class="section-label"><span class="num">11</span> mCash Account Registration</div>
+      <div class="section-body">
+        <div class="field-label" style="margin-bottom:8px">Do you wish to register for an mCash Account?<br>
+          <span class="sinhala-label">ඔබට mCash ගිණුමක් සඳහා ලියාපදිංචි වීමට ආශා කරනවාද?</span>
+        </div>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="mcash" value="yes"> Yes / ඔව්</label>
+          <label class="radio-opt"><input type="radio" name="mcash" value="no"> No / නැත</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 12: Declaration -->
+    <div class="section">
+      <div class="section-label"><span class="num">12</span> Declaration / ප්‍රකාශය / அறிவிப்பு</div>
+      <div class="section-body">
+        <div class="declaration-box">
+          I confirm that the information provided by me is true and correct. I have read and understood the General Terms &amp; Conditions and where applicable the Terms and Conditions of mCash available at www.mobitel.lk or by calling 1717 and www.mcash.lk respectively.
+          <br><br>
+          <span class="sinhala">මා විසින් ඉදිරිපත් කරන ලද තොරතුරු සත්‍ය හා නිවැරදි බව මම තහවුරු කරමි. www.mobitel.lk හෝ 1717 අමතා ලබාගත හැකි සාමාන්‍ය නියම සහ කොන්දේසි කියවා තේරුම් ගෙන ඇත.</span>
+        </div>
+        <div class="sig-row">
+          <div class="sig-field">
+            <label>Date(DD/MM/YYYY) — දිනය</label>
+            <div class="date-group">
+              <div class="char-box-wrap" id="sig-d" placeholder="D"></div>
+              <span class="date-sep">/</span>
+              <div class="char-box-wrap" id="sig-m" placeholder="M"></div>
+              <span class="date-sep">/</span>
+              <div class="char-box-wrap" id="sig-y" placeholder="Y"></div>
+            </div>
+          </div>
+          <div class="sig-field">
+            <label>Signature — අත්සන</label>
+            <div class="sig-line"></div>
+          </div>
+          <div class="sig-field">
+            <label>Rubber Stamp (Company) — රබර් මුද්‍රාව</label>
+            <div class="sig-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 13: Seller Statement -->
+    <div class="section">
+      <div class="section-label"><span class="num">13</span> Seller's Statement</div>
+      <div class="section-body">
+        <div class="field-label" style="margin-bottom:8px; font-size:0.76rem;">
+          I hereby declare the information is verified by me and the customer appearance matches with NIC photograph.<br>
+          <span class="sinhala-label">මමිය ප්‍රකාශ කරනු ලබන්නේ, තොරතුරු මා විසින් සත්‍යාපනය කර ඇති බවත්, ගනුදෙනුකරුගේ ශාරීරික පෙනුම ජා.හැ.අ. ඡායාරූපයට සමාන බවත්ය.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 14 & 15: Proof -->
+    <div class="section">
+      <div class="section-label"><span class="num">14</span> Proof of Identity &amp; Address</div>
+      <div class="section-body">
+        <table class="proof-table">
+          <thead>
+            <tr>
+              <th>Document Type</th>
+              <th>NIC</th>
+              <th>Driving Licence</th>
+              <th>Passport</th>
+              <th>Utility Bills / Photo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Proof of Identity (14)</strong></td>
+              <td><label class="radio-opt"><input type="radio" name="poi" value="nic"> ✓</label></td>
+              <td><label class="radio-opt"><input type="radio" name="poi" value="dl"> ✓</label></td>
+              <td><label class="radio-opt"><input type="radio" name="poi" value="pp"> ✓</label></td>
+              <td>
+                <div class="radio-group">
+                  <label class="radio-opt"><input type="radio" name="poi_photo" value="yes"> Yes</label>
+                  <label class="radio-opt"><input type="radio" name="poi_photo" value="no"> No</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Proof of Address (15)</strong></td>
+              <td><label class="radio-opt"><input type="radio" name="poa" value="nic"> ✓</label></td>
+              <td><label class="radio-opt"><input type="radio" name="poa" value="dl"> ✓</label></td>
+              <td colspan="2"><label class="radio-opt"><input type="radio" name="poa" value="utility"> Utility Bills ✓</label></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION 16: Dealer/Seller -->
+    <div class="section">
+      <div class="section-label"><span class="num">16</span> Name &amp; Address of the Dealer / Seller</div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field full">
+            <div class="field-label">Dealer / Seller Name &amp; Address<br><span class="sinhala-label">වෙළෙන්දාගේ / විකුණුම්කාරාගේ නම හා ලිපිනය</span></div>
+            <input type="text" class="std-input" id="dealer-name" placeholder="Name and address">
+          </div>
+        </div>
+        <div class="row">
+          <div class="sig-field" style="flex:1">
+            <label>Dealer Signature — අත්සන</label>
+            <div class="sig-line"></div>
+          </div>
+          <div class="sig-field" style="flex:1">
+            <label>Date(DD/MM/YYYY) — දිනය</label>
+            <div class="date-group">
+              <div class="char-box-wrap" id="dealer-d"></div>
+              <span class="date-sep">/</span>
+              <div class="char-box-wrap" id="dealer-m"></div>
+              <span class="date-sep">/</span>
+              <div class="char-box-wrap" id="dealer-y"></div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">NIC No. of Seller/Dealer<br><span class="sinhala-label">ජා.හැ.අ. ඉල.</span></div>
+            <div class="char-box-wrap" id="dealer-nic-boxes"></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field full">
+            <div class="field-label">Remarks / Added by / Designation / Division</div>
+            <input type="text" class="std-input" id="remarks" placeholder="Remarks...">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFFICE USE ONLY -->
+    <div class="office-band">For Office Use Only — කාර්යාලය සඳහා පමණයි</div>
+    <div class="office-body">
+      <div class="row">
+        <div class="field">
+          <div class="field-label">Added by</div>
+          <input type="text" class="std-input" id="added-by" placeholder="">
+        </div>
+        <div class="field">
+          <div class="field-label">Designation</div>
+          <input type="text" class="std-input" id="designation" placeholder="">
+        </div>
+        <div class="field">
+          <div class="field-label">Division</div>
+          <input type="text" class="std-input" id="division" placeholder="">
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /form-body -->
+
+  <div class="form-footer">
+    Mobitel (Pvt) Ltd. No. 108, W.A.D. Ramanayake Mawatha, Colombo 02. &nbsp;|&nbsp; Hotline: 1717 &nbsp;|&nbsp; Fax: 0112330396 &nbsp;|&nbsp; www.mobitel.lk &nbsp;|&nbsp; Company Reg. No: PV9478
+  </div>
+
+</div><!-- /form-card -->
+</div><!-- /page-wrap -->
+
+<script>
+// ===== CHARACTER BOX BUILDER =====
+function makeBoxes(containerId, count, type = 'text') {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  for (let i = 0; i < count; i++) {
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.maxLength = 1;
+    inp.className = 'char-box';
+    inp.dataset.index = i;
+    inp.dataset.container = containerId;
+    if (type === 'num') inp.inputMode = 'numeric';
+    inp.addEventListener('input', onCharInput);
+    inp.addEventListener('keydown', onCharKey);
+    inp.addEventListener('paste', onCharPaste);
+    container.appendChild(inp);
+  }
+}
+
+function onCharInput(e) {
+  const inp = e.target;
+  inp.value = inp.value.toUpperCase().replace(/[^A-Z0-9@.\-\/ ]/g, '');
+  if (inp.value) {
+    inp.classList.add('filled');
+    focusNext(inp);
+  } else {
+    inp.classList.remove('filled');
+  }
+}
+
+function onCharKey(e) {
+  const inp = e.target;
+  if (e.key === 'Backspace') {
+    if (!inp.value) {
+      e.preventDefault();
+      focusPrev(inp);
+    } else {
+      inp.value = '';
+      inp.classList.remove('filled');
+    }
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault(); focusNext(inp);
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault(); focusPrev(inp);
+  }
+}
+
+function onCharPaste(e) {
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData('text').toUpperCase();
+  const container = document.getElementById(e.target.dataset.container);
+  const boxes = container.querySelectorAll('.char-box');
+  let idx = parseInt(e.target.dataset.index);
+  for (let c of text) {
+    if (idx >= boxes.length) break;
+    if (/[A-Z0-9@.\-\/ ]/.test(c)) {
+      boxes[idx].value = c;
+      boxes[idx].classList.add('filled');
+      idx++;
+    }
+  }
+  if (idx < boxes.length) boxes[idx].focus();
+}
+
+function focusNext(inp) {
+  const container = document.getElementById(inp.dataset.container);
+  const boxes = Array.from(container.querySelectorAll('.char-box'));
+  const idx = boxes.indexOf(inp);
+  if (idx < boxes.length - 1) boxes[idx + 1].focus();
+}
+function focusPrev(inp) {
+  const container = document.getElementById(inp.dataset.container);
+  const boxes = Array.from(container.querySelectorAll('.char-box'));
+  const idx = boxes.indexOf(inp);
+  if (idx > 0) boxes[idx - 1].focus();
+}
+
+// ===== DEFINE ALL CHAR-BOX FIELDS =====
+makeBoxes('nic-boxes', 20);
+makeBoxes('nationality-boxes', 12);
+makeBoxes('fullname-boxes', 30);
+makeBoxes('dob-d', 2, 'num');
+makeBoxes('dob-m', 2, 'num');
+makeBoxes('dob-y', 4, 'num');
+makeBoxes('companyname-boxes', 36);
+makeBoxes('addr-street-boxes', 36);
+makeBoxes('addr-city-boxes', 16);
+makeBoxes('addr-postal-boxes', 5, 'num');
+makeBoxes('addr-district-boxes', 14);
+makeBoxes('bill-street-boxes', 36);
+makeBoxes('bill-city-boxes', 16);
+makeBoxes('bill-postal-boxes', 5, 'num');
+makeBoxes('bill-district-boxes', 14);
+makeBoxes('tel-boxes', 10, 'num');
+makeBoxes('mobile-boxes', 10, 'num');
+makeBoxes('username-boxes', 28);
+makeBoxes('usernic-boxes', 12);
+makeBoxes('mobno-boxes', 12, 'num');
+makeBoxes('simno-boxes', 20, 'num');
+makeBoxes('package-boxes', 8);
+makeBoxes('account-boxes', 12, 'num');
+makeBoxes('sig-d', 2, 'num');
+makeBoxes('sig-m', 2, 'num');
+makeBoxes('sig-y', 4, 'num');
+makeBoxes('dealer-d', 2, 'num');
+makeBoxes('dealer-m', 2, 'num');
+makeBoxes('dealer-y', 4, 'num');
+makeBoxes('dealer-nic-boxes', 12);
+
+// ===== CLEAR FORM =====
+function clearForm() {
+  if (!confirm('Clear all fields?')) return;
+  document.querySelectorAll('.char-box').forEach(b => {
+    b.value = '';
+    b.classList.remove('filled');
+  });
+  document.querySelectorAll('.std-input').forEach(i => {
+    if (i.tagName === 'SELECT') i.selectedIndex = 0;
+    else i.value = '';
+  });
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+}
+</script>
+</body>
+</html>
