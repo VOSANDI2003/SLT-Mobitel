@@ -59,7 +59,7 @@
   .btn-print { background: var(--gold); color: #1a1a1a; font-weight: 600; }
   .btn-print:hover { background: #d99400; }
 
-  /* ===== FORM WRAPPER ===== */
+  /* FORM WRAPPER */
   .page-wrap {
     max-width: 900px;
     margin: 32px auto 60px;
@@ -73,7 +73,7 @@
     overflow: hidden;
   }
 
-  /* ===== FORM HEADER ===== */
+  /* FORM HEADER*/
   .form-header {
     background: var(--blue);
     padding: 22px 32px 18px;
@@ -107,7 +107,7 @@
     border-radius: 0 0 4px 4px;
   }
 
-  /* ===== SECTIONS ===== */
+  /*SECTIONS*/
   .form-body { padding: 24px 32px 32px; }
 
   .section {
@@ -142,7 +142,7 @@
   .req { color: var(--red); font-size: 0.8rem; }
   .section-body { padding: 14px 16px; }
 
-  /* ===== FIELD GROUPS ===== */
+  /*FIELD GROUPS */
   .row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
   .row:last-child { margin-bottom: 0; }
   .field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 160px; }
@@ -162,7 +162,7 @@
     color: #888;
   }
 
-  /* ===== STANDARD INPUT ===== */
+  /* STANDARD INPUT */
   .std-input {
     border: 1.5px solid var(--border);
     border-radius: 3px;
@@ -178,7 +178,7 @@
 
   select.std-input { cursor: pointer; }
 
-  /* ===== CHARACTER BOX INPUT ===== */
+  /*CHARACTER BOX INPUT */
   .char-box-wrap { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
   .char-box {
     width: 28px; height: 30px;
@@ -209,7 +209,7 @@
   .date-group { display: flex; align-items: center; gap: 4px; }
   .date-sep { font-weight: 700; color: #555; font-size: 1rem; padding: 0 1px; }
 
-  /* ===== RADIO / CHECKBOX ===== */
+  /*RADIO / CHECKBOX*/
   .radio-group, .check-group { display: flex; gap: 16px; flex-wrap: wrap; }
   .radio-opt, .check-opt {
     display: flex; align-items: center; gap: 6px;
@@ -217,7 +217,7 @@
   }
   .radio-opt input, .check-opt input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; }
 
-  /* ===== DECLARATION ===== */
+  /* DECLARATION  */
   .declaration-box {
     background: #f8f9fc;
     border: 1px solid #d0d8ea;
@@ -230,19 +230,19 @@
   }
   .declaration-box .sinhala { font-family: 'Noto Sans Sinhala', sans-serif; font-size: 0.72rem; }
 
-  /* ===== SIGNATURE AREA ===== */
+  /* SIGNATURE AREA */
   .sig-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
   .sig-field { flex: 1; min-width: 180px; }
   .sig-field label { font-size: 0.72rem; font-weight: 500; color: #444e6e; display: block; margin-bottom: 4px; }
   .sig-line { border-bottom: 1.5px solid var(--box-border); height: 34px; width: 100%; }
 
-  /* ===== PROOF SECTION ===== */
+  /*  PROOF SECTION  */
   .proof-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
   .proof-table th { background: var(--section-bg); padding: 7px 10px; text-align: left; border: 1px solid #d0d8ea; font-size: 0.73rem; }
   .proof-table td { padding: 7px 10px; border: 1px solid #d0d8ea; }
   .proof-table td .radio-group { gap: 10px; }
 
-  /* ===== OFFICE USE ===== */
+  /* OFFICE USE  */
   .office-band {
     background: #1a2340;
     color: #fff;
@@ -255,7 +255,7 @@
   }
   .office-body { border: 1px solid #d0d8ea; border-top: none; padding: 14px 16px; border-radius: 0 0 4px 4px; }
 
-  /* ===== FOOTER ===== */
+  /* FOOTER*/
   .form-footer {
     background: var(--blue);
     color: rgba(255,255,255,0.7);
@@ -265,7 +265,7 @@
     line-height: 1.6;
   }
 
-  /* ===== PRINT ===== */
+  /*  PRINT*/
   @media print {
     body { background: #fff; }
     .topbar { display: none !important; }
@@ -778,7 +778,7 @@ function focusPrev(inp) {
   if (idx > 0) boxes[idx - 1].focus();
 }
 
-// ===== DEFINE ALL CHAR-BOX FIELDS =====
+// DEFINE ALL CHAR-BOX FIELDS 
 makeBoxes('nic-boxes', 20);
 makeBoxes('nationality-boxes', 12);
 makeBoxes('fullname-boxes', 30);
